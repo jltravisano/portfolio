@@ -6,8 +6,10 @@ import {
 	IBM_Plex_Sans_JP,
 	Noto_Serif_JP,
 	Source_Serif_4,
+	Zen_Antique,
 } from "next/font/google";
 
+import Header from "@/components/Header";
 import "./globals.css";
 
 const serif = Source_Serif_4({
@@ -42,6 +44,16 @@ const sansJa = IBM_Plex_Sans_JP({
 	display: "swap",
 	preload: false,
 });
+const hanko = Zen_Antique({
+	subsets: ["latin"],
+	weight: "400",
+	variable: "--font-hanko-ja",
+	display: "swap",
+	preload: false,
+});
+
+// Runs before the page paints: picks the saved theme, or the system setting, so there's no flash.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 export const metadata: Metadata = {
 	title: "Jennifer L. Travisano: Front-end Developer",
@@ -54,9 +66,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 		<html
 			lang="en"
 			data-theme="light"
-			className={`${serif.variable} ${sans.variable} ${mono.variable} ${serifJa.variable} ${sansJa.variable} h-full antialiased`}
+			suppressHydrationWarning
+			className={`${serif.variable} ${sans.variable} ${mono.variable} ${serifJa.variable} ${sansJa.variable} ${hanko.variable} h-full antialiased`}
 		>
-			<body className="min-h-full flex flex-col">{children}</body>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
+			<body className="min-h-full flex flex-col">
+				<Header />
+				{children}
+			</body>
 		</html>
 	);
 }

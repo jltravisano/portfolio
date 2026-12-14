@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Make Tailwind's dark: prefix follow <html data-theme="dark"> instead of the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-paper: #FAF8F4;
   --color-paper-alt: #F2EEE6;
@@ -39,6 +42,14 @@
  --font-serif: var(--font-serif-en), var(--font-serif-ja), serif;
  --font-sans: var(--font-sans-en), var(--font-sans-ja), sans-serif;
  --font-mono: var(--font-mono-en), monospace;
+ --font-hanko: var(--font-hanko-ja), serif;
+}
+
+/* Theme switch: turn off the default crossfade; ThemeToggle animates a growing circle instead. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 body {
