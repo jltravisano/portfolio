@@ -1,19 +1,26 @@
+import type { Dictionary, Locale } from "@/app/[lang]/dictionaries";
 import Hanko from "./Hanko";
 import LangToggle from "./LangToggle";
 import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 
-const links = [
-	{ href: "#about", label: "About" },
-	{ href: "#projects", label: "Projects" },
-	{ href: "#skills", label: "Skills" },
-	{ href: "#contact", label: "Contact" },
-];
-
 const focusRing =
 	"rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo";
 
-export default function Header() {
+export default function Header({
+	lang,
+	dict,
+}: {
+	lang: Locale;
+	dict: Dictionary;
+}) {
+	const links = [
+		{ href: "#about", label: dict.nav.about },
+		{ href: "#projects", label: dict.nav.projects },
+		{ href: "#skills", label: dict.nav.skills },
+		{ href: "#contact", label: dict.nav.contact },
+	];
+
 	return (
 		<header className="sticky top-0 z-40 flex items-center gap-4 border-b border-line bg-paper px-5 py-3 md:px-20 md:py-5">
 			<a href="#top" className={`flex items-center gap-2.5 ${focusRing}`}>
@@ -39,9 +46,9 @@ export default function Header() {
 			</nav>
 
 			<div className="ml-auto flex items-center gap-2 md:ml-0">
-				<LangToggle />
+				<LangToggle lang={lang} />
 				<ThemeToggle />
-				<MobileMenu links={links} />
+				<MobileMenu links={links} labels={dict.menu} />
 			</div>
 		</header>
 	);

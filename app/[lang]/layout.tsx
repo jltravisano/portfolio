@@ -9,8 +9,10 @@ import {
 	Zen_Antique,
 } from "next/font/google";
 
+import { notFound } from "next/navigation";
 import Header from "@/components/Header";
-import "./globals.css";
+import "../globals.css";
+import { getDictionary, hasLocale } from "./dictionaries";
 
 const serif = Source_Serif_4({
 	subsets: ["latin"],
@@ -61,10 +63,21 @@ export const metadata: Metadata = {
 		"Portfolio of Jennifer L. Travisano, front-end developer in Tokyo.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export async function generateStaticParams() {
+	return [{ lang: "en" }, { lang: "ja" }];
+}
+
+export default async function RootLayout({
+	children,
+	params,
+}: LayoutProps<"/[lang]">) {
+	const { lang } = await params;
+	if (!hasLocale(lang)) notFound();
+	const dict = await getDictionary(lang);
+
 	return (
 		<html
-			lang="en"
+			lang={lang}
 			data-theme="light"
 			suppressHydrationWarning
 			className={`${serif.variable} ${sans.variable} ${mono.variable} ${serifJa.variable} ${sansJa.variable} ${hanko.variable} h-full antialiased`}
@@ -73,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
 			<body className="min-h-full flex flex-col">
-				<Header />
+				<Header lang={lang} dict={dict} />
 				{children}
 			</body>
 		</html>

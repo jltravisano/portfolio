@@ -5,7 +5,13 @@ import { useEffect, useState } from "react";
 
 type Link = { href: string; label: string };
 
-export default function MobileMenu({ links }: { links: Link[] }) {
+export default function MobileMenu({
+	links,
+	labels,
+}: {
+	links: Link[];
+	labels: { open: string; close: string };
+}) {
 	const [open, setOpen] = useState(false);
 
 	// Escape closes the panel while it's open.
@@ -24,11 +30,15 @@ export default function MobileMenu({ links }: { links: Link[] }) {
 				type="button"
 				aria-expanded={open}
 				aria-controls="mobile-menu"
-				aria-label={open ? "Close menu" : "Open menu"}
+				aria-label={open ? labels.close : labels.open}
 				onClick={() => setOpen(!open)}
 				className="inline-flex size-10 items-center justify-center rounded-full border border-line text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
 			>
-				{open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+				{open ? (
+					<X size={18} aria-hidden="true" />
+				) : (
+					<Menu size={18} aria-hidden="true" />
+				)}
 			</button>
 
 			<nav
