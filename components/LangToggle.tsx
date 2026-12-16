@@ -9,7 +9,7 @@ export default function LangToggle({ lang }: { lang: Locale }) {
 	return (
 		<nav
 			aria-label="Language"
-			className="flex h-11 items-center rounded-full border border-line p-[3px]"
+			className="flex h-11 items-center rounded-full border border-line p-0.75"
 		>
 			{languages.map(({ code, label }) => (
 				<a

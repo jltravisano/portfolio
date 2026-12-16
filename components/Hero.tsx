@@ -1,8 +1,9 @@
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import MeishiCard from "./MeishiCard";
 
 export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 	return (
-		<section className="px-5 pt-10 pb-16 md:px-20 md:pt-24 md:pb-28">
+		<section className="flex flex-col gap-10 px-5 pt-10 pb-16 md:px-20 md:pt-24 md:pb-28 xl:flex-row xl:items-center xl:justify-between xl:gap-16">
 			<div className="flex max-w-155 flex-col items-start gap-5 md:gap-6">
 				<h1 className="font-serif text-[40px] leading-[1.1] font-semibold [word-break:auto-phrase] md:text-[64px]">
 					{dict.headline}
@@ -17,6 +18,7 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 					{dict.cta}
 				</a>
 			</div>
+			<MeishiCard />
 		</section>
 	);
 }
