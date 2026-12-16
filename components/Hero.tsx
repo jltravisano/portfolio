@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import MeishiCard from "./MeishiCard";
+import MeishiStage from "./MeishiStage";
 
 export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 	return (
@@ -18,7 +18,7 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 					{dict.cta}
 				</a>
 			</div>
-			<MeishiCard />
+			<MeishiStage label={dict.slider} />
 		</section>
 	);
 }
