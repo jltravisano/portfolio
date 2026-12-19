@@ -13,13 +13,36 @@ const specTags = [
 	{ text: "Mono 13 · ink-muted", position: "right-9 bottom-1 max-sm:hidden" },
 ];
 
-// The English side of the 名刺 (business card). Small sizes are for phones; sm: is the full-size card.
+// The words on each side of the card. The Japanese name is longer, so its size follows the card width (cqw) to always fit on one line.
+const sides = {
+	en: {
+		name: "Jennifer L. Travisano",
+		role: "Front-end Developer",
+		place: "Tokyo",
+		nameSize: "text-[22px] sm:text-[28px]",
+	},
+	ja: {
+		name: "ジェニファー・リン・トラビサノ",
+		role: "フロントエンドエンジニア",
+		place: "東京都",
+		nameSize: "text-[6.3cqw]",
+	},
+};
+
+// One side of the 名刺 (business card). Small sizes are for phones; sm: is the full-sized card.
 // With spec, it draws the design view instead: dashed outline and notes.
-export default function MeishiCard({ spec = false }: { spec?: boolean }) {
+export default function MeishiCard({
+	spec = false,
+	side = "en",
+}: {
+	spec?: boolean;
+	side?: "en" | "ja";
+}) {
+	const text = sides[side];
 	return (
 		<div
-			lang="en"
-			className={`relative flex size-full flex-col justify-between overflow-hidden rounded-lg border border-l-0 py-4.5 pr-4.5 pl-6 sm:py-6 sm:pr-6 sm:pl-7.5 ${
+			lang={side}
+			className={`@container relative flex size-full flex-col justify-between overflow-hidden rounded-lg border border-l-0 py-4.5 pr-4.5 pl-6 sm:py-6 sm:pr-6 sm:pl-7.5 ${
 				spec
 					? "border-transparent bg-paper outline-[1.5px] outline-offset-[-1.5px] outline-indigo outline-dashed"
 					: "border-line bg-card shadow-[0_14px_40px_rgba(31,28,26,0.12)]"
@@ -35,14 +58,16 @@ export default function MeishiCard({ spec = false }: { spec?: boolean }) {
 				<Hanko />
 			</div>
 			<div className="flex flex-col gap-1 text-ink-muted sm:gap-1.5">
-				<p className="font-serif text-[22px] leading-tight font-semibold text-ink sm:text-[28px]">
-					Jennifer L. Travisano
+				<p
+					className={`font-serif leading-tight font-semibold text-ink ${text.nameSize}`}
+				>
+					{text.name}
 				</p>
 				<p className="text-xs leading-normal sm:text-sm sm:leading-normal">
-					Front-end Developer
+					{text.role}
 				</p>
 				<p className="font-mono text-[11px] leading-[1.4] sm:text-[13px]">
-					Tokyo · github.com/jltravisano
+					{text.place} · github.com/jltravisano
 				</p>
 			</div>
 			{spec &&

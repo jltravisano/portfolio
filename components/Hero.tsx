@@ -18,7 +18,11 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 					{dict.cta}
 				</a>
 			</div>
-			<MeishiStage label={dict.slider} />
+			<MeishiStage
+				label={dict.slider}
+				flipToJa={dict.flipToJa}
+				flipToEn={dict.flipToEn}
+			/>
 		</section>
 	);
 }

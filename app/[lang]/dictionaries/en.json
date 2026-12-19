@@ -13,6 +13,8 @@
 		"headline": "Front-end developer with a designer's eye.",
 		"intro": "I'm Jennifer, a front-end developer in Tokyo and a Fall 2026 graduate of Temple University, Japan Campus. I've written HTML and CSS for more than 25 years, and I now build with React, Next.js and TypeScript. I'm looking for a front-end role in Tokyo.",
 		"cta": "See my work",
-		"slider": "Design ⇄ Code"
+		"slider": "Design ⇄ Code",
+		"flipToJa": "Show the Japanese side",
+		"flipToEn": "Show the English side"
 	}
 }
