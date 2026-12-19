@@ -1,17 +1,19 @@
 "use client";
 
 import { ArrowLeftRight, RefreshCw } from "lucide-react";
-import { type PointerEvent, useState } from "react";
+import { type PointerEvent, type ReactNode, useState } from "react";
 import MeishiCard from "./MeishiCard";
 
 export default function MeishiStage({
 	label,
 	flipToJa,
 	flipToEn,
+	children,
 }: {
 	label: string;
 	flipToJa: string;
 	flipToEn: string;
+	children?: ReactNode;
 }) {
 	// Where the divider sits, as a percent of the card's width (0 = left edge, 100 = right edge).
 	const [split, setSplit] = useState(50);
@@ -95,6 +97,7 @@ export default function MeishiStage({
 					<RefreshCw size={18} aria-hidden="true" />
 				</button>
 			</div>
+			{children}
 		</div>
 	);
 }

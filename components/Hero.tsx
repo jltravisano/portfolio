@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import MeishiStage from "./MeishiStage";
+import TokyoStrip from "./TokyoStrip";
 
 export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 	return (
@@ -22,7 +23,9 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 				label={dict.slider}
 				flipToJa={dict.flipToJa}
 				flipToEn={dict.flipToEn}
-			/>
+			>
+				<TokyoStrip now={dict.now} status={dict.openToWork} />
+			</MeishiStage>
 		</section>
 	);
 }
