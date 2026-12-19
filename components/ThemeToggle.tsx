@@ -46,21 +46,24 @@ export default function ThemeToggle() {
 		);
 
 		const transition = document.startViewTransition(apply);
-		transition.ready.then(() => {
-			document.documentElement.animate(
-				{
-					clipPath: [
-						`circle(0px at ${x}px ${y}px)`,
-						`circle(${radius}px at ${x}px ${y}px)`,
-					],
-				},
-				{
-					duration: 500,
-					easing: "ease-out",
-					pseudoElement: "::view-transition-new(root)",
-				},
-			);
-		});
+		transition.ready
+			.then(() => {
+				document.documentElement.animate(
+					{
+						clipPath: [
+							`circle(0px at ${x}px ${y}px)`,
+							`circle(${radius}px at ${x}px ${y}px)`,
+						],
+					},
+					{
+						duration: 500,
+						easing: "ease-out",
+						pseudoElement: "::view-transition-new(root)",
+					},
+				);
+			})
+			// The browser skips the animation when the tab is hidden. The theme still changes, so there is nothing to handle.
+			.catch(() => {});
 	}
 
 	return (
