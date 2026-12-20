@@ -30,6 +30,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 			>
 				<Skills dict={dict.skills} />
 			</Section>
+			<Section
+				id="contact"
+				label="連絡"
+				number="03"
+				title={dict.contact.title}
+			/>
 		</main>
 	);
 }

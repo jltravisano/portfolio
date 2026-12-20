@@ -33,7 +33,7 @@ export default function Section({
 				<span className="mb-2 block font-mono text-[15px] text-ink-muted">
 					{number}
 				</span>
-				<h2 className="mb-7 font-serif text-[32px] leading-[1.15] font-semibold md:text-[44px]">
+				<h2 className="mb-7 font-serif text-[32px] leading-[1.15] font-semibold [word-break:auto-phrase] md:text-[44px]">
 					{title}
 				</h2>
 				{children}
