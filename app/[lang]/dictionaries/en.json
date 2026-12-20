@@ -18,5 +18,8 @@
 		"flipToEn": "Show the English side",
 		"now": "Now in Tokyo",
 		"openToWork": "Open to work"
+	},
+	"projects": {
+		"title": "Selected projects"
 	}
 }

@@ -18,5 +18,8 @@
 		"flipToEn": "英語の面を見る",
 		"now": "東京は今",
 		"openToWork": "仕事を探しています"
+	},
+	"projects": {
+		"title": "制作実績"
 	}
 }
