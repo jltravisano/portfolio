@@ -20,6 +20,21 @@
 		"openToWork": "Open to work"
 	},
 	"projects": {
-		"title": "Selected projects"
+		"title": "Selected projects",
+		"live": "Live site",
+		"code": "Code",
+		"portfolio": {
+			"title": "This portfolio",
+			"summary": "A site in English and Japanese, with a dark mode and a business card you can drag and flip.",
+			"imageAlt": "The top of the home page, with a headline on the left and a business card on the right"
+		},
+		"second": {
+			"title": "Project two",
+			"summary": "Coming soon."
+		},
+		"third": {
+			"title": "Project three",
+			"summary": "Coming soon."
+		}
 	}
 }

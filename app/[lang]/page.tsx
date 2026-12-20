@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Hero from "@/components/Hero";
+import Projects from "@/components/Projects";
 import Section from "@/components/Section";
 import { getDictionary, hasLocale } from "./dictionaries";
 
@@ -16,7 +17,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 				label="作品"
 				number="01"
 				title={dict.projects.title}
-			/>
+			>
+				<Projects dict={dict.projects} />
+			</Section>
 		</main>
 	);
 }
