@@ -53,6 +53,8 @@
 		"tools": "Tools"
 	},
 	"contact": {
-		"title": "Let's work together"
+		"title": "Let's work together",
+		"intro": "If you have a front-end role in Tokyo, I'd love to hear about it. Email is the fastest way to reach me, and I'm happy to connect on LinkedIn as well.",
+		"email": "Email me"
 	}
 }

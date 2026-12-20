@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Section from "@/components/Section";
@@ -30,12 +31,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 			>
 				<Skills dict={dict.skills} />
 			</Section>
-			<Section
-				id="contact"
-				label="連絡"
-				number="03"
-				title={dict.contact.title}
-			/>
+			<Section id="contact" label="連絡" number="03" title={dict.contact.title}>
+				<Contact dict={dict.contact} />
+			</Section>
 		</main>
 	);
 }
