@@ -30,7 +30,7 @@ export default function Header({
 				</span>
 			</a>
 
-			<nav aria-label="Main" className="ml-auto hidden md:block">
+			<nav aria-label="Main" className="ml-auto hidden lg:block">
 				<ul className="flex gap-6">
 					{links.map((link) => (
 						<li key={link.href}>
@@ -45,7 +45,7 @@ export default function Header({
 				</ul>
 			</nav>
 
-			<div className="ml-auto flex items-center gap-2 md:ml-0">
+			<div className="ml-auto flex items-center gap-2 lg:ml-0">
 				<LangToggle lang={lang} />
 				<ThemeToggle />
 				<MobileMenu links={links} labels={dict.menu} />

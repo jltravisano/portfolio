@@ -25,7 +25,7 @@ export default function MobileMenu({
 	}, [open]);
 
 	return (
-		<div className="md:hidden">
+		<div className="lg:hidden">
 			<button
 				type="button"
 				aria-expanded={open}
@@ -45,7 +45,7 @@ export default function MobileMenu({
 				id="mobile-menu"
 				aria-label="Main"
 				hidden={!open}
-				className="absolute inset-x-0 top-full border-b border-line bg-paper px-5 py-4"
+				className="absolute inset-x-0 top-full border-b border-line bg-paper px-5 py-4 md:px-20"
 			>
 				<ul className="flex flex-col gap-1">
 					{links.map((link) => (
