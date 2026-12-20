@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Section from "@/components/Section";
+import Skills from "@/components/Skills";
 import { getDictionary, hasLocale } from "./dictionaries";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -19,6 +20,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 				title={dict.projects.title}
 			>
 				<Projects dict={dict.projects} />
+			</Section>
+			<Section
+				id="skills"
+				label="技術"
+				number="02"
+				title={dict.skills.title}
+				alt
+			>
+				<Skills dict={dict.skills} />
 			</Section>
 		</main>
 	);

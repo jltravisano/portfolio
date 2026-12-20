@@ -6,18 +6,20 @@ export default function Section({
 	label,
 	number,
 	title,
+	alt = false,
 	children,
 }: {
 	id: string;
 	label: string;
 	number: string;
 	title: string;
+	alt?: boolean;
 	children?: ReactNode;
 }) {
 	return (
 		<section
 			id={id}
-			className="grid scroll-mt-20 grid-cols-[44px_minmax(0,1fr)] gap-4 px-5 py-16 md:grid-cols-[72px_minmax(0,1fr)] md:gap-8 md:px-20 md:py-32"
+			className={`grid scroll-mt-20 grid-cols-[44px_minmax(0,1fr)] gap-4 px-5 py-16 md:grid-cols-[72px_minmax(0,1fr)] md:gap-8 md:px-20 md:py-32 ${alt ? "bg-paper-alt" : ""}`}
 		>
 			{/* Decoration only, so screen readers skip it. The real heading is the h2. */}
 			<span

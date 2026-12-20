@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import TagList from "./TagList";
 
 // One Project. The image, tags and links are optional, so a placeholder card can leave them out.
 export default function ProjectCard({
@@ -39,18 +40,7 @@ export default function ProjectCard({
 				<p className="leading-[1.7] text-ink-muted [word-break:auto-phrase]">
 					{summary}
 				</p>
-				{tags.length > 0 && (
-					<ul className="flex flex-wrap gap-2">
-						{tags.map((tag) => (
-							<li
-								key={tag}
-								className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[13px]"
-							>
-								{tag}
-							</li>
-						))}
-					</ul>
-				)}
+				{tags.length > 0 && <TagList tags={tags} />}
 				{links.length > 0 && (
 					<div className="flex flex-wrap gap-x-5">
 						{links.map((link) => (

@@ -36,5 +36,20 @@
 			"title": "Project three",
 			"summary": "Coming soon."
 		}
+	},
+	"skills": {
+		"title": "Skills",
+		"core": {
+			"title": "Core",
+			"tags": ["HTML", "CSS", "Responsive design", "Accessibility", "UI/UX"]
+		},
+		"years": "years writing HTML and CSS",
+		"jlpt": "Finishing N3 study. First test (N3 or N2) planned for July 2027.",
+		"learning": "Currently learning",
+		"background": {
+			"title": "Background",
+			"text": "I co-ran a small web company in the US for about a year. My business partner did the coding. I handled analytics and SEO, and advised on UI/UX, typography and layout. At Temple University, Japan Campus, I majored in Asian Studies."
+		},
+		"tools": "Tools"
 	}
 }
