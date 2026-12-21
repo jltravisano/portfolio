@@ -10,6 +10,7 @@ import {
 } from "next/font/google";
 
 import { notFound } from "next/navigation";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import "../globals.css";
 import { getDictionary, hasLocale } from "./dictionaries";
@@ -88,6 +89,7 @@ export default async function RootLayout({
 			<body className="min-h-full flex flex-col">
 				<Header lang={lang} dict={dict} />
 				{children}
+				<Footer />
 			</body>
 		</html>
 	);
