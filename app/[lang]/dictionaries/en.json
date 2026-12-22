@@ -11,7 +11,7 @@
 	},
 	"hero": {
 		"headline": "Front-end developer with a designer's eye.",
-		"intro": "I'm Jennifer, a front-end developer in Tokyo and a Fall 2026 graduate of Temple University, Japan Campus. I've written HTML and CSS for more than 25 years, and I now build with React, Next.js and TypeScript. I'm looking for a front-end role in Tokyo.",
+		"intro": "I'm Jennifer, a front-end developer in Tokyo and a Fall 2026 graduate of Temple University, Japan Campus. I've written HTML and CSS since 2002, and I now build with React, Next.js and TypeScript. I'm looking for a front-end role in Tokyo.",
 		"cta": "See my work",
 		"slider": "Design ⇄ Code",
 		"flipToJa": "Show the Japanese side",
@@ -43,7 +43,7 @@
 			"title": "Core",
 			"tags": ["HTML", "CSS", "Responsive design", "Accessibility", "UI/UX"]
 		},
-		"years": "years writing HTML and CSS",
+		"years": "the year I started writing HTML and CSS",
 		"jlpt": "Finishing N3 study. First test (N3 or N2) planned for July 2027.",
 		"learning": "Currently learning",
 		"background": {
@@ -55,6 +55,7 @@
 	"contact": {
 		"title": "Let's work together",
 		"intro": "If you have a front-end role in Tokyo, I'd love to hear about it. Email is the fastest way to reach me, and I'm happy to connect on LinkedIn as well.",
-		"email": "Email me"
+		"email": "Email me",
+		"resume": "Resume (PDF)"
 	}
 }

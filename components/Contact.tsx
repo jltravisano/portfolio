@@ -28,6 +28,14 @@ export default function Contact({ dict }: { dict: Dictionary["contact"] }) {
 				>
 					LinkedIn
 				</a>
+				{/* "download" saves the file instead of opening it in the browser. */}
+				<a
+					href="/Jennifer-L-Travisano-Resume.pdf"
+					download
+					className={secondary}
+				>
+					{dict.resume}
+				</a>
 			</div>
 		</>
 	);

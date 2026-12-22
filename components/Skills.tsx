@@ -37,8 +37,8 @@ export default function Skills({ dict }: { dict: Dictionary["skills"] }) {
 			</Tile>
 			<Tile>
 				<p className={text}>
-					<span className="mb-2 block font-serif text-5xl font-semibold text-indigo">
-						25+
+					<span className="mb-2 block font-serif text-4xl font-semibold text-indigo md:text-5xl">
+						2002
 					</span>
 					{dict.years}
 				</p>
